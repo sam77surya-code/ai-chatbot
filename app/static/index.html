@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart AI Customer Support Chatbot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">NC</div>
+        <div>
+          <h1>NovaCart AI</h1>
+          <p class="subtitle">NLP Support &amp; FAQ Assistant</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace views">
+        <button class="nav-btn active" data-tab="chat">
+          <span>💬</span> Live Support Chat
+        </button>
+        <button class="nav-btn" data-tab="logs">
+          <span>🗄️</span> SQLite Logs &amp; Analytics
+        </button>
+        <button class="nav-btn" data-tab="faqs">
+          <span>📚</span> FAQ Knowledge Base
+        </button>
+      </nav>
+
+      <div class="engine-card" id="engineCard">
+        <div class="engine-header">
+          <span class="status-dot" id="statusDot"></span>
+          <strong id="engineStatusText">Connecting...</strong>
+        </div>
+        <p class="engine-meta" id="engineMeta">Checking NLTK &amp; Transformers...</p>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Try Contextual Flows</h3>
+        <div class="prompt-starters">
+          <button class="starter-btn" data-prompt="How long does shipping take?">
+            📦 How long does shipping take?
+          </button>
+          <button class="starter-btn" data-prompt="What about international?">
+            🌍 Follow-up: "What about international?"
+          </button>
+          <button class="starter-btn" data-prompt="Where is my order?">
+            🚚 Track my order
+          </button>
+          <button class="starter-btn" data-prompt="#ORD-1042">
+            🔢 Follow-up: "#ORD-1042"
+          </button>
+          <button class="starter-btn" data-prompt="My item arrived damaged">
+            🛠️ Damaged item &amp; warranty
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="secondary-btn" id="newSessionBtn">↻ New Chat Session</button>
+        <button class="primary-outline-btn" id="openTicketModalBtn">🎫 Create Support Ticket</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <!-- Chat View -->
+      <section class="tab-view active" id="tab-chat">
+        <header class="topbar">
+          <div>
+            <h2>Customer Support Assistant</h2>
+            <p class="session-pill">Session: <code id="sessionIdLabel">...</code></p>
+          </div>
+          <div class="topbar-actions">
+            <a href="/docs" target="_blank" class="link-pill">API Docs (/docs)</a>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="quick-replies" id="quickReplies"></div>
+
+        <form class="chat-input-bar" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask about orders, shipping, returns, refunds, billing, or enter #ORD-1042..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+      </section>
+
+      <!-- Logs & Analytics View -->
+      <section class="tab-view" id="tab-logs">
+        <header class="topbar">
+          <div>
+            <h2>Interaction Logs &amp; NLP Analytics</h2>
+            <p class="subtitle">Persisted live in SQLite (`data/chatbot.db`)</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="secondary-btn" id="refreshLogsBtn">↻ Refresh</button>
+            <a href="/api/logs/export?format=csv" class="primary-outline-btn">⬇ Export CSV</a>
+          </div>
+        </header>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card"><span>Total Turns</span><strong id="kpiTotal">0</strong></div>
+          <div class="kpi-card"><span>Unique Sessions</span><strong id="kpiSessions">0</strong></div>
+          <div class="kpi-card"><span>Avg Confidence</span><strong id="kpiConf">0%</strong></div>
+          <div class="kpi-card"><span>Avg Latency</span><strong id="kpiLatency">0 ms</strong></div>
+          <div class="kpi-card"><span>Contextual Turns</span><strong id="kpiContext">0</strong></div>
+          <div class="kpi-card"><span>Satisfaction</span><strong id="kpiSat">N/A</strong></div>
+        </div>
+
+        <div class="analytics-split">
+          <div class="panel-box">
+            <h3>Top Detected Intents</h3>
+            <div id="topIntentsList" class="intent-bars"></div>
+          </div>
+          <div class="panel-box">
+            <h3>Open Support Tickets</h3>
+            <div id="ticketsList" class="tickets-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-box table-box">
+          <h3>Recent User Interaction Logs</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Time (UTC)</th>
+                  <th>User Message</th>
+                  <th>Intent</th>
+                  <th>Confidence</th>
+                  <th>Context</th>
+                  <th>Latency</th>
+                  <th>Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs View -->
+      <section class="tab-view" id="tab-faqs">
+        <header class="topbar">
+          <div>
+            <h2>Customer Support Knowledge Base</h2>
+            <p class="subtitle">Indexed by NLTK Lemmatizer + TF-IDF and Transformer Embeddings</p>
+          </div>
+          <div class="topbar-actions">
+            <input type="search" id="faqSearchInput" class="search-input" placeholder="Filter FAQs..." />
+          </div>
+        </header>
+        <div class="faq-grid" id="faqGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Support Ticket Modal -->
+  <div class="modal-backdrop hidden" id="ticketModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Human Support Ticket</h3>
+        <button class="close-btn" id="closeTicketModalBtn">✕</button>
+      </div>
+      <form id="ticketForm">
+        <label>
+          Customer Email
+          <input type="email" id="ticketEmail" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Order ID (Optional)
+          <input type="text" id="ticketOrderId" placeholder="#ORD-1042" />
+        </label>
+        <label>
+          Subject
+          <input type="text" id="ticketSubject" placeholder="Delayed shipment or refund inquiry" required />
+        </label>
+        <label>
+          Issue Summary
+          <textarea id="ticketSummary" rows="4" placeholder="Describe how our team can help..." required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelTicketBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Submit Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+[
+  {
+    "id": "greeting",
+    "category": "General",
+    "intent": "greeting",
+    "patterns": [
+      "hello",
+      "hi there",
+      "hey",
+      "good morning",
+      "good afternoon",
+      "good evening",
+      "hi can you help me",
+      "hello support"
+    ],
+    "keywords": ["hello", "hi", "hey", "greetings", "morning", "evening"],
+    "response": "Hello! Welcome to NovaCart Customer Support. I'm your AI support assistant. I can help you with order tracking, shipping, returns, billing, account issues, or product warranties. What can I assist you with today?",
+    "follow_up_prompt": "You can ask a question directly or pick one of the quick topics below.",
+    "follow_ups": {},
+    "quick_replies": [
+      "Track my order",
+      "Shipping & delivery times",
+      "Return and refund policy",
+      "Talk to human support"
+    ]
+  },
+  {
+    "id": "goodbye",
+    "category": "General",
+    "intent": "goodbye",
+    "patterns": [
+      "bye",
+      "goodbye",
+      "see you later",
+      "thanks that is all",
+      "thank you bye",
+      "have a nice day",
+      "nothing else thanks"
+    ],
+    "keywords": ["bye", "goodbye", "later", "all", "done"],
+    "response": "You're very welcome! Thank you for contacting NovaCart Support. Have a great day, and feel free to reach out anytime you need assistance.",
+    "follow_up_prompt": null,
+    "follow_ups": {},
+    "quick_replies": [
+      "Start a new question",
+      "Track my order"
+    ]
+  },
+  {
+    "id": "thanks",
+    "category": "General",
+    "intent": "gratitude",
+    "patterns": [
+      "thank you",
+      "thanks",
+      "thanks a lot",
+      "that helped",
+      "appreciate it",
+      "great thank you",
+      "awesome thanks"
+    ],
+    "keywords": ["thank", "thanks", "appreciate", "helpful", "awesome"],
+    "response": "I'm glad I could help! Is there anything else regarding your order or account I can assist you with?",
+    "follow_up_prompt": null,
+    "follow_ups": {},
+    "quick_replies": [
+      "Track my order",
+      "Return policy",
+      "No, I'm all set"
+    ]
+  },
+  {
+    "id": "order_tracking",
+    "category": "Orders & Tracking",
+    "intent": "order_tracking",
+    "patterns": [
+      "where is my order",
+      "track my order",
+      "how do i track my package",
+      "order status",
+      "check delivery status",
+      "when will my package arrive",
+      "has my order shipped yet",
+      "find my shipment"
+    ],
+    "keywords": ["track", "tracking", "order", "status", "package", "shipment", "where"],
+    "response": "You can track your order anytime from **Account → My Orders** using your order ID (for example, `#ORD-1042`) or the tracking link in your dispatch email. If you share your order ID right here (e.g., `#ORD-1042`), I can check the latest status format for you!",
+    "follow_up_prompt": "Would you like to provide your order ID or learn how to modify an active order?",
+    "follow_ups": {
+      "cancel": "order_cancel",
+      "modify": "order_modify",
+      "change": "order_modify",
+      "delay": "shipping_delay",
+      "late": "shipping_delay"
+    },
+    "quick_replies": [
+      "Track #ORD-1042",
+      "My package is delayed",
+      "Cancel my order"
+    ]
+  },
+  {
+    "id": "order_modify",
+    "category": "Orders & Tracking",
+    "intent": "order_modify",
+    "patterns": [
+      "can i change my shipping address",
+      "modify my order",
+      "edit order details",
+      "change item size or color after ordering",
+      "update delivery address",
+      "i entered the wrong address"
+    ],
+    "keywords": ["modify", "edit", "change", "address", "update", "wrong"],
+    "response": "You can update your shipping address or item details within **60 minutes** of placing your order by opening **My Orders → Edit Order**. Once the order enters the **Packing** stage, address changes can only be requested via a support agent before courier handoff.",
+    "follow_up_prompt": "Do you need to cancel the order instead or escalate to an agent to intercept the package?",
+    "follow_ups": {
+      "cancel": "order_cancel",
+      "agent": "human_escalation",
+      "human": "human_escalation",
+      "track": "order_tracking"
+    },
+    "quick_replies": [
+      "Cancel my order",
+      "Talk to human support",
+      "Track my order"
+    ]
+  },
+  {
+    "id": "order_cancel",
+    "category": "Orders & Tracking",
+    "intent": "order_cancel",
+    "patterns": [
+      "how do i cancel my order",
+      "cancel my purchase",
+      "i want to cancel an order",
+      "stop my order before shipping",
+      "abort order",
+      "can i cancel after checkout"
+    ],
+    "keywords": ["cancel", "abort", "stop", "cancellation"],
+    "response": "Orders can be cancelled instantly with a full refund while their status is **Processing** (typically within 1–2 hours of checkout). Go to **My Orders → Select Order → Cancel Order**. If the package has already shipped, you can refuse delivery or initiate a free return once it arrives.",
+    "follow_up_prompt": "Would you like to check how long refunds take after cancellation?",
+    "follow_ups": {
+      "refund": "refund_timeline",
+      "long": "refund_timeline",
+      "money": "refund_timeline",
+      "return": "return_policy"
+    },
+    "quick_replies": [
+      "How long do refunds take?",
+      "Return policy",
+      "Talk to human support"
+    ]
+  },
+  {
+    "id": "shipping_times",
+    "category": "Shipping & Delivery",
+    "intent": "shipping_times",
+    "patterns": [
+      "how long does shipping take",
+      "delivery time",
+      "when will i get my items",
+      "standard shipping duration",
+      "shipping options and speed",
+      "how fast is delivery"
+    ],
+    "keywords": ["shipping", "delivery", "long", "days", "duration", "standard", "fast"],
+    "response": "We offer three domestic delivery tiers:\n• **Standard Shipping**: 3–5 business days (Free on orders over $50, otherwise $5.99)\n• **Express Shipping**: 1–2 business days ($12.99)\n• **Same-Day Courier**: Available in select metro areas for orders placed before 12:00 PM ($19.99).",
+    "follow_up_prompt": "Would you like details about international shipping or shipping costs?",
+    "follow_ups": {
+      "international": "shipping_international",
+      "abroad": "shipping_international",
+      "global": "shipping_international",
+      "country": "shipping_international",
+      "cost": "shipping_cost",
+      "fee": "shipping_cost",
+      "free": "shipping_cost",
+      "delay": "shipping_delay"
+    },
+    "quick_replies": [
+      "What about international shipping?",
+      "How much does shipping cost?",
+      "My package is delayed"
+    ]
+  },
+  {
+    "id": "shipping_international",
+    "category": "Shipping & Delivery",
+    "intent": "shipping_international",
+    "patterns": [
+      "do you ship internationally",
+      "international shipping",
+      "deliver outside the country",
+      "worldwide shipping rates",
+      "ship to europe asia canada uk",
+      "customs and import fees"
+    ],
+    "keywords": ["international", "worldwide", "abroad", "customs", "global", "overseas"],
+    "response": "Yes! NovaCart ships to **45+ countries** worldwide. International delivery takes **6–12 business days** via DHL Express or FedEx International. Rates start at **$18.99** (free over $150), and applicable customs duties are calculated transparently at checkout with no surprise fees on delivery.",
+    "follow_up_prompt": "Would you like to check our international return policy or track an existing shipment?",
+    "follow_ups": {
+      "return": "return_policy",
+      "track": "order_tracking",
+      "cost": "shipping_cost"
+    },
+    "quick_replies": [
+      "International returns",
+      "Track my order",
+      "Shipping cost"
+    ]
+  },
+  {
+    "id": "shipping_cost",
+    "category": "Shipping & Delivery",
+    "intent": "shipping_cost",
+    "patterns": [
+      "how much is shipping",
+      "shipping fees",
+      "is shipping free",
+      "minimum order for free shipping",
+      "delivery charges",
+      "shipping price"
+    ],
+    "keywords": ["cost", "fee", "fees", "free", "price", "charge", "minimum"],
+    "response": "**Standard domestic shipping is free** on all orders of **$50 or more** (and always free for NovaPlus members). Orders under $50 have a flat **$5.99** standard shipping fee. Express (1–2 day) shipping is **$12.99**.",
+    "follow_up_prompt": "Are you interested in NovaPlus free-shipping membership or delivery timeframes?",
+    "follow_ups": {
+      "international": "shipping_international",
+      "long": "shipping_times",
+      "time": "shipping_times",
+      "membership": "loyalty_program"
+    },
+    "quick_replies": [
+      "Tell me about NovaPlus",
+      "International shipping",
+      "Delivery times"
+    ]
+  },
+  {
+    "id": "shipping_delay",
+    "category": "Shipping & Delivery",
+    "intent": "shipping_delay",
+    "patterns": [
+      "my package is delayed",
+      "order has not arrived yet",
+      "tracking not updating",
+      "late delivery",
+      "shipment stuck in transit",
+      "lost package"
+    ],
+    "keywords": ["delayed", "late", "stuck", "lost", "missing", "updating"],
+    "response": "I'm sorry your delivery is taking longer than expected. Carrier tracking scans can pause for up to 24–48 hours during hub transfers. If your order is **more than 2 business days past its estimated delivery window**, please escalate to a live agent or share your order ID so we can file a carrier trace or issue a priority replacement.",
+    "follow_up_prompt": "Would you like me to create a priority support ticket for a delayed package?",
+    "follow_ups": {
+      "yes": "human_escalation",
+      "ticket": "human_escalation",
+      "agent": "human_escalation",
+      "refund": "refund_timeline"
+    },
+    "quick_replies": [
+      "Escalate to support ticket",
+      "Track my order",
+      "Refund policy"
+    ]
+  },
+  {
+    "id": "return_policy",
+    "category": "Returns & Refunds",
+    "intent": "return_policy",
+    "patterns": [
+      "what is your return policy",
+      "how do i return an item",
+      "can i exchange a product",
+      "return window",
+      "do i pay for return shipping",
+      "start a return",
+      "can i get my money back if it does not fit",
+      "return shirt wrong size"
+    ],
+    "keywords": ["return", "exchange", "policy", "label", "send back"],
+    "response": "We offer a **30-day hassle-free return policy** on unused items in original packaging. To start a return, go to **My Orders → Request Return** to download a **prepaid return shipping label** (free for domestic returns and defective items). Exchanges ship immediately once the carrier scans your drop-off.",
+    "follow_up_prompt": "Would you like to know how long refunds take or what items are non-returnable?",
+    "follow_ups": {
+      "refund": "refund_timeline",
+      "money": "refund_timeline",
+      "long": "refund_timeline",
+      "damaged": "damaged_item",
+      "defective": "damaged_item"
+    },
+    "quick_replies": [
+      "How long do refunds take?",
+      "I received a damaged item",
+      "Cancel my order"
+    ]
+  },
+  {
+    "id": "refund_timeline",
+    "category": "Returns & Refunds",
+    "intent": "refund_timeline",
+    "patterns": [
+      "when will i get my refund",
+      "how long do refunds take",
+      "refund status",
+      "money not credited back yet",
+      "refund processing time",
+      "refund to original payment method"
+    ],
+    "keywords": ["refund", "credit", "money", "back", "bank", "processing"],
+    "response": "Once your returned package is scanned by the carrier (or received at our warehouse), refunds are approved within **24 hours**. Depending on your bank or card issuer, funds appear in **3–5 business days** (or **instantly** if you select NovaCart Store Credit).",
+    "follow_up_prompt": "Is your refund overdue beyond 5 business days? I can help escalate it.",
+    "follow_ups": {
+      "yes": "human_escalation",
+      "overdue": "human_escalation",
+      "agent": "human_escalation",
+      "return": "return_policy"
+    },
+    "quick_replies": [
+      "Escalate overdue refund",
+      "Return policy",
+      "Payment methods"
+    ]
+  },
+  {
+    "id": "damaged_item",
+    "category": "Returns & Refunds",
+    "intent": "damaged_item",
+    "patterns": [
+      "my item arrived damaged",
+      "product is broken or defective",
+      "received the wrong item",
+      "missing parts in my box",
+      "item does not work out of the box"
+    ],
+    "keywords": ["damaged", "broken", "defective", "wrong", "missing", "faulty"],
+    "response": "I'm very sorry to hear your item arrived damaged or incorrect! You qualify for an **immediate free replacement or full refund** with no return shipping fees. Please open a support ticket with your order ID and a photo of the item, and our team will dispatch a priority replacement within 24 hours.",
+    "follow_up_prompt": "Would you like to create a replacement support ticket right now?",
+    "follow_ups": {
+      "yes": "human_escalation",
+      "ticket": "human_escalation",
+      "warranty": "warranty_support"
+    },
+    "quick_replies": [
+      "Open replacement ticket",
+      "Product warranty info",
+      "Return policy"
+    ]
+  },
+  {
+    "id": "payment_methods",
+    "category": "Payments & Billing",
+    "intent": "payment_methods",
+    "patterns": [
+      "what payment methods do you accept",
+      "can i pay with paypal or apple pay",
+      "credit card debit card upi",
+      "do you support buy now pay later",
+      "checkout payment failed"
+    ],
+    "keywords": ["payment", "pay", "card", "paypal", "apple", "klarna", "billing", "failed"],
+    "response": "We accept **Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay, UPI**, and **Klarna / Afterpay** (4 interest-free installments). All transactions use 256-bit TLS encryption. If a payment fails, double-check your billing ZIP code and 3D-Secure bank verification.",
+    "follow_up_prompt": "Are you seeing a duplicate charge or needing an invoice?",
+    "follow_ups": {
+      "invoice": "invoice_receipt",
+      "receipt": "invoice_receipt",
+      "double": "billing_dispute",
+      "charged": "billing_dispute"
+    },
+    "quick_replies": [
+      "Download my invoice",
+      "I was charged twice",
+      "Apply a promo code"
+    ]
+  },
+  {
+    "id": "invoice_receipt",
+    "category": "Payments & Billing",
+    "intent": "invoice_receipt",
+    "patterns": [
+      "how do i get an invoice",
+      "download tax receipt",
+      "need billing receipt for my order",
+      "gst vat invoice download",
+      "send copy of receipt"
+    ],
+    "keywords": ["invoice", "receipt", "tax", "gst", "vat", "pdf"],
+    "response": "You can download a PDF tax invoice anytime from **Account → My Orders → View Order → Download Invoice**. A copy is also attached to your order confirmation email.",
+    "follow_up_prompt": "Need help with a billing dispute or payment method?",
+    "follow_ups": {
+      "dispute": "billing_dispute",
+      "payment": "payment_methods"
+    },
+    "quick_replies": [
+      "Payment methods",
+      "Billing dispute",
+      "Track my order"
+    ]
+  },
+  {
+    "id": "billing_dispute",
+    "category": "Payments & Billing",
+    "intent": "billing_dispute",
+    "patterns": [
+      "i was charged twice",
+      "duplicate charge on my card",
+      "unrecognized transaction",
+      "charged after cancelling",
+      "wrong amount billed"
+    ],
+    "keywords": ["twice", "duplicate", "unrecognized", "charged", "overcharged", "dispute"],
+    "response": "If you see two identical entries, one is often a **pending authorization hold** that drops off automatically within 2–3 business days. If both charges have settled, please submit a support ticket with your order ID so our billing team can reverse the duplicate charge immediately.",
+    "follow_up_prompt": "Would you like to open a billing support ticket?",
+    "follow_ups": {
+      "yes": "human_escalation",
+      "ticket": "human_escalation",
+      "refund": "refund_timeline"
+    },
+    "quick_replies": [
+      "Open billing ticket",
+      "Refund timeline",
+      "Download invoice"
+    ]
+  },
+  {
+    "id": "account_password",
+    "category": "Account & Security",
+    "intent": "account_password",
+    "patterns": [
+      "forgot my password",
+      "reset account password",
+      "cannot log in to my account",
+      "locked out of account",
+      "two factor authentication issue",
+      "change my email address"
+    ],
+    "keywords": ["password", "login", "log", "locked", "reset", "account", "2fa"],
+    "response": "To reset your password, click **Sign In → Forgot Password** and enter your registered email—you'll receive a secure reset link within 2 minutes (check your spam folder if needed). For 2FA lockouts or email updates, our security team can verify your identity via a support ticket.",
+    "follow_up_prompt": "Are you still locked out or wanting to update 2FA settings?",
+    "follow_ups": {
+      "yes": "human_escalation",
+      "locked": "human_escalation",
+      "agent": "human_escalation"
+    },
+    "quick_replies": [
+      "Talk to human support",
+      "Privacy & data security",
+      "Track my order"
+    ]
+  },
+  {
+    "id": "promo_codes",
+    "category": "Discounts & Loyalty",
+    "intent": "promo_codes",
+    "patterns": [
+      "how do i use a promo code",
+      "discount coupon not working",
+      "student discount available",
+      "first order coupon",
+      "apply voucher at checkout"
+    ],
+    "keywords": ["promo", "coupon", "discount", "voucher", "code", "student"],
+    "response": "Enter your promo code in the **Promo / Gift Code** box on the right side of the checkout page and click **Apply**. Only one promotional code can be used per order, and codes exclude gift cards and clearance bundles. Verified students get **15% off** through StudentVerify!",
+    "follow_up_prompt": "Would you like to learn about our NovaPlus rewards program?",
+    "follow_ups": {
+      "loyalty": "loyalty_program",
+      "rewards": "loyalty_program",
+      "points": "loyalty_program"
+    },
+    "quick_replies": [
+      "NovaPlus rewards program",
+      "Free shipping threshold",
+      "Payment methods"
+    ]
+  },
+  {
+    "id": "loyalty_program",
+    "category": "Discounts & Loyalty",
+    "intent": "loyalty_program",
+    "patterns": [
+      "tell me about novaplus",
+      "loyalty rewards program",
+      "how do i earn and redeem points",
+      "membership benefits",
+      "vip perks"
+    ],
+    "keywords": ["novaplus", "loyalty", "rewards", "points", "membership", "perks"],
+    "response": "**NovaPlus Rewards** is free to join and earns **5 points per $1 spent** (100 points = $5 store credit). NovaPlus Premium ($4.99/mo) adds **unlimited free standard shipping**, early access to flash sales, and extended 45-day returns.",
+    "follow_up_prompt": "Would you like to check shipping perks or promo codes?",
+    "follow_ups": {
+      "promo": "promo_codes",
+      "shipping": "shipping_cost"
+    },
+    "quick_replies": [
+      "Promo codes",
+      "Shipping costs",
+      "Return policy"
+    ]
+  },
+  {
+    "id": "warranty_support",
+    "category": "Warranty & Technical Support",
+    "intent": "warranty_support",
+    "patterns": [
+      "what warranty comes with products",
+      "claim product warranty",
+      "technical troubleshooting help",
+      "device stopped working after a month",
+      "extended warranty coverage"
+    ],
+    "keywords": ["warranty", "guarantee", "technical", "troubleshoot", "repair", "coverage"],
+    "response": "All electronics and hardware sold on NovaCart include a **1-year manufacturer warranty** covering hardware defects (2 years for NovaPlus Premium members). For troubleshooting or warranty claims, visit **My Orders → Warranty & Support** with your serial number or open a ticket with our tech team.",
+    "follow_up_prompt": "Do you want to open a warranty claim ticket or check return options?",
+    "follow_ups": {
+      "ticket": "human_escalation",
+      "claim": "human_escalation",
+      "return": "return_policy"
+    },
+    "quick_replies": [
+      "Open warranty ticket",
+      "Return policy",
+      "Damaged item policy"
+    ]
+  },
+  {
+    "id": "human_escalation",
+    "category": "Support Escalation",
+    "intent": "human_escalation",
+    "patterns": [
+      "talk to a human",
+      "connect me to a live agent",
+      "customer service representative",
+      "i need to speak to someone",
+      "create a support ticket",
+      "escalate my issue",
+      "contact support team"
+    ],
+    "keywords": ["human", "agent", "representative", "person", "escalate", "ticket", "contact"],
+    "response": "I'd be happy to connect you with a human support specialist! Live agents are available **Mon–Sat, 8:00 AM – 10:00 PM**. You can click **Create Support Ticket** in the header (or tell me your issue & email) and our team will respond within **2 hours**.",
+    "follow_up_prompt": null,
+    "follow_ups": {},
+    "quick_replies": [
+      "Create support ticket",
+      "Check support hours",
+      "Track my order"
+    ]
+  },
+  {
+    "id": "support_hours",
+    "category": "Support Escalation",
+    "intent": "support_hours",
+    "patterns": [
+      "what are your customer support hours",
+      "when is support open",
+      "weekend support availability",
+      "support phone number and email"
+    ],
+    "keywords": ["hours", "open", "availability", "weekend", "phone", "email"],
+    "response": "Our AI Support Assistant is available **24/7**. Human specialists are online **Monday–Saturday, 8:00 AM – 10:00 PM** (and **10:00 AM – 6:00 PM** on Sundays for urgent order issues). You can also email **support@novacart.example**.",
+    "follow_up_prompt": null,
+    "follow_ups": {
+      "agent": "human_escalation",
+      "ticket": "human_escalation"
+    },
+    "quick_replies": [
+      "Create support ticket",
+      "Track my order",
+      "Return policy"
+    ]
+  }
+]
